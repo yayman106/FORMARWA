@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Best Friend</title>
+    <style>
+        /* 1. THE VIBE: Dark background with neon colors */
+        body {
+            background-color: #0a0a0a;
+            color: #fff;
+            font-family: 'Courier New', Courier, monospace;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        /* 2. THE ANIMATED BACKGROUND: Falling Hearts */
+        .heart {
+            position: absolute;
+            color: rgba(255, 105, 180, 0.6);
+            font-size: 20px;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(100vh); }
+        }
+
+        /* 3. THE LAYOUT */
+        .container {
+            display: flex;
+            width: 90%;
+            max-width: 1000px;
+            z-index: 10;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 0 30px rgba(255, 20, 147, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* 4. THE TYPING TEXT COLOR */
+        .text-section {
+            width: 60%;
+            font-size: 1.8rem;
+            color: #ff69b4; /* Pink Neon Color */
+            text-shadow: 0 0 10px #ff1493;
+            font-weight: bold;
+        }
+
+        /* 5. THE ANIMATED TREE/HEART */
+        .tree-section {
+            width: 40%;
+            display: flex;
+            justify-content: center;
+        }
+
+        .heart-tree {
+            width: 250px;
+            filter: drop-shadow(0 0 20px #ff0000);
+            animation: glow 1.5s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { transform: scale(1); filter: drop-shadow(0 0 10px #ff0000); }
+            to { transform: scale(1.1); filter: drop-shadow(0 0 30px #ff69b4); }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="hearts-container"></div>
+
+    <div class="container">
+        <div class="text-section">
+            <div id="typewriter"></div>
+        </div>
+        
+        <div class="tree-section">
+            <img src="https://img.icons8.com/plasticine/400/hearts.png" alt="Heart Tree" class="heart-tree">
+        </div>
+    </div>
+
+    <script>
+        // ******************************************************
+        // EDIT YOUR MESSAGE HERE! 
+        // Use \n to start a new line.
+        // ******************************************************
+        const message = "Hey Bestie!✨\n\nYou are the best person ever MARWA.\nKeep shining like the star you are! 🌟\n\nI LOVE YOU AND I'LL ALWAYS DO❤️";
+        
+        let i = 0;
+        function typeWriter() {
+            if (i < message.length) {
+                document.getElementById("typewriter").innerHTML += message.charAt(i);
+                i++;
+                setTimeout(typeWriter, 70); // Change 70 to a higher number to type slower
+            }
+        }
+
+        // Generate falling hearts
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 3 + 2 + 's';
+            document.getElementById('hearts-container').appendChild(heart);
+            setTimeout(() => heart.remove(), 5000);
+        }
+
+        setInterval(createHeart, 300);
+        window.onload = typeWriter;
+    </script>
+</body>
+</html>
